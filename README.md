@@ -1,32 +1,73 @@
 # UoN AI Campus Guide
 
-A document processing pipeline for extracting, cleaning, and chunking University of Nairobi (UoN) documents for AI/ML applications.
+An AI-powered campus assistant for the University of Nairobi using RAG (Retrieval-Augmented Generation) with Chain-of-Thought reasoning.
 
 ## Quick Setup
 
-### 1. Install Dependencies
+### 1. Install System Dependencies
 
 **Linux (Ubuntu/Debian)**:
 ```bash
 sudo apt-get update
 sudo apt-get install -y tesseract-ocr tesseract-ocr-eng libpoppler-cpp-dev
-uv sync
 ```
 
 **macOS**:
 ```bash
 brew install tesseract poppler
-uv sync
 ```
 
-**Windows**: Download Tesseract from [UB-Mannheim/tesseract](https://github.com/UB-Mannheim/tesseract/wiki), then:
-```bash
-uv sync
-```
+**Windows**: Download Tesseract from [UB-Mannheim/tesseract](https://github.com/UB-Mannheim/tesseract/wiki)
 
-### 2. Activate Environment
+### 2. Create Virtual Environment & Install Packages
+
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
+pip install .
+```
+
+> **Note**: This will download ~3GB of dependencies (including PyTorch for embeddings).
+
+### 3. Set Up Gemini API Key
+
+Get your free API key from [Google AI Studio](https://aistudio.google.com/app/apikey), then:
+
+```bash
+export GEMINI_API_KEY='your-api-key'
+```
+
+### 4. Build the Vector Index
+
+```bash
+# Generate chunks from PDFs (if not already done)
+python extraction_and_chunking/clean_and_chunk.py
+
+# Build FAISS index
+python vectorstore/build_index.py
+```
+
+### 5. Run the AI Assistant
+
+```bash
+python main.py
+```
+
+You should see:
+```
+============================================================
+🎓 UoN AI Campus Guide
+   RAG + Chain-of-Thought Reasoning Demo
+============================================================
+
+✅ RAG Chain initialized successfully!
+
+📖 Ask any question about UoN policies, services, or campus life.
+   Type 'quit' or 'exit' to stop.
+
+------------------------------------------------------------
+
+🔹 Your Question: 
 ```
 
 ---
@@ -79,11 +120,15 @@ uon-ai-campus-guide/
 │   ├── extract_text.py        # PDF text extraction
 │   ├── clean_and_chunk.py     # Processing pipeline
 │   └── utils.py               # Helper functions
-└── vectorstore/
-    ├── build_index.py         # Builds FAISS index from chunks
-    ├── retriever.py           # Semantic search retrieval
-    ├── uon_faiss.index        # FAISS index (generated)
-    └── uon_metadata.json      # Chunk metadata (generated)
+├── vectorstore/
+│   ├── build_index.py         # Builds FAISS index from chunks
+│   ├── retriever.py           # Semantic search retrieval
+│   ├── uon_faiss.index        # FAISS index (generated)
+│   └── uon_metadata.json      # Chunk metadata (generated)
+├── rag/
+│   ├── config.py              # Gemini & RAG configuration
+│   └── chain.py               # RAGChain with Chain-of-Thought
+└── main.py                     # Interactive demo
 ```
 
 ---
@@ -168,6 +213,53 @@ MODEL_NAME = "all-MiniLM-L6-v2"                   # Embedding model
 - **faiss-cpu** - Facebook AI Similarity Search
 - **sentence-transformers** - Sentence embeddings
 - **numpy** - Numerical operations
+
+---
+
+## RAG + Chain-of-Thought Reasoning
+
+The project includes a RAG (Retrieval-Augmented Generation) system with Chain-of-Thought reasoning powered by Google Gemini.
+
+### Use in Code
+
+```python
+from rag import RAGChain
+
+# Initialize the chain
+chain = RAGChain()
+
+# Ask a question
+result = chain.generate_response("How do I connect to EduRoam?")
+
+print(result["answer"])
+print(result["sources"])
+```
+
+### How It Works
+
+1. **Retrieval**: Fetches relevant document chunks from the FAISS vector store
+2. **Chain-of-Thought Prompting**: Asks Gemini to:
+   - Analyze the question
+   - Review the retrieved context
+   - Reason step-by-step
+   - Formulate an accurate answer
+3. **"I Don't Know" Handling**: When context lacks sufficient information, the system responds honestly rather than hallucinating
+
+### RAG Configuration
+
+Edit settings in `rag/config.py`:
+```python
+GEMINI_MODEL = "gemini-3-flash-preview"  # LLM model
+RETRIEVAL_TOP_K = 5                      # Chunks to retrieve
+GENERATION_CONFIG = {
+    "temperature": 0.3,                  # Lower = more focused
+    "max_output_tokens": 2048,
+}
+```
+
+### RAG Dependencies
+
+- **google-generativeai** - Gemini API client
 
 ---
 

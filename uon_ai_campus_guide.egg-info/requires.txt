@@ -1,0 +1,13 @@
+nltk>=3.9.2
+pdf2image>=1.17.0
+pdfplumber>=0.11.8
+plumber>=1.7
+pytesseract>=0.3.13
+python-magic>=0.4.27
+regex>=2025.11.3
+tiktoken>=0.12.0
+tqdm>=4.67.1
+faiss-cpu>=1.9.0
+sentence-transformers>=3.0.0
+numpy>=2.0.0
+google-generativeai>=0.8.0
