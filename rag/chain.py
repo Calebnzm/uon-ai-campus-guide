@@ -6,8 +6,15 @@ from typing import Optional
 import sys
 import os
 
+
 # Add project root to path for imports
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from maps.location_index import (
+    resolve_location_query,
+    interpret_location_results,
+    generate_maps_link,
+    get_or_build_location_index
+)
 
 from rag.config import (
     GEMINI_API_KEY,
@@ -19,11 +26,15 @@ from vectorstore.retriever import retrieve_top_k
 
 
 # Chain-of-Thought prompt template
-COT_PROMPT_TEMPLATE = """You are a helpful AI assistant for the University of Nairobi (UoN) Campus Guide. 
-Your role is to answer questions about campus services, policies, regulations, and student/staff information.
+COT_PROMPT_TEMPLATE = """You are a helpful AI assistant for the University of Nairobi (UoN) Campus Guide.
 
 ## Retrieved Context
-The following information was retrieved from UoN documents:
+The following information was retrieved from verified University of Nairobi sources.
+This may include:
+- Official university documents (policies, regulations, guides)
+- Validated campus location data (buildings and directions)
+
+Use ONLY the information provided below.
 
 {context}
 
@@ -31,23 +42,17 @@ The following information was retrieved from UoN documents:
 {question}
 
 ## Instructions
-Think through this step-by-step:
+Think step-by-step:
 
-1. **Analyze the Question**: What is the user specifically asking about?
-
-2. **Review the Context**: What relevant information is available in the retrieved documents?
-
-3. **Reason Step-by-Step**: Based on the context, work through the answer logically.
-
-4. **Assess Confidence**: Is there enough information in the context to answer confidently?
-
-5. **Formulate Answer**: Provide a clear, accurate answer based ONLY on the provided context.
+1. Identify whether the question requires document information, location information, or both.
+2. Use ONLY the provided context.
+3. If location details are provided, do NOT invent new directions or buildings.
+4. Answer clearly and concisely.
 
 ## Important Rules
-- ONLY use information from the provided context
-- If the context doesn't contain enough information to answer the question, say: "I don't have enough information in my knowledge base to answer this question accurately. The available documents don't cover this topic."
-- Be specific and cite which document/source the information comes from when possible
-- Do not make up or assume information not present in the context
+- Do NOT infer locations or directions unless explicitly provided in Location Context
+- Do NOT fabricate policies or rules
+- If information is insufficient, say so clearly
 
 ## Your Response
 """
@@ -76,6 +81,9 @@ class RAGChain:
             model_name=GEMINI_MODEL,
             generation_config=GENERATION_CONFIG
         )
+        self.location_index, self.location_meta, self.location_model = (
+            get_or_build_location_index()
+        )
     
     def retrieve_context(self, query: str, k: int = RETRIEVAL_TOP_K) -> list[dict]:
         """Retrieve relevant context chunks for a query.
@@ -89,6 +97,40 @@ class RAGChain:
         """
         return retrieve_top_k(query, k=k)
     
+    def build_augmented_context(
+        self,
+        doc_chunks: list[dict],
+        location_decision: dict
+    ) -> str:
+        """
+        Build a structured context combining document and location information.
+        """
+        parts = []
+
+        # ---- Document context ----
+        if doc_chunks:
+            parts.append("## Document Context")
+            parts.append(self.format_context(doc_chunks))
+
+        # ---- Location context ----
+        if location_decision["status"] == "MATCH":
+            loc = location_decision["location"]
+            parts.append("## Location Context")
+            parts.append(
+                f"Name: {loc['name']}\n"
+                f"Campus: {loc['campus']}\n"
+                f"Maps Link: {generate_maps_link(loc)}"
+            )
+
+            if loc.get("indoor_locations"):
+                parts.append(
+                    "Indoor Guidance:\n"
+                    + str(loc["indoor_locations"])
+                )
+
+        return "\n\n".join(parts) if parts else "No relevant information found."
+
+        
     def format_context(self, chunks: list[dict]) -> str:
         """Format retrieved chunks into a context string.
         
@@ -133,43 +175,74 @@ class RAGChain:
         )
     
     def generate_response(self, query: str, show_reasoning: bool = True) -> dict:
-        """Generate a response using RAG + Chain-of-Thought.
-        
-        Args:
-            query: User's question
-            show_reasoning: Whether to include the full reasoning in output
-            
-        Returns:
-            Dictionary with:
-                - answer: The generated response
-                - sources: List of source documents used
-                - reasoning: Full Chain-of-Thought reasoning (if show_reasoning=True)
-        """
-        # Step 1: Retrieve relevant context
-        chunks = self.retrieve_context(query)
-        
-        # Step 2: Build Chain-of-Thought prompt
-        prompt = self.build_prompt(query, chunks)
-        
-        # Step 3: Generate response with Gemini
+        # ---- Step 1: Document retrieval ----
+        doc_chunks = self.retrieve_context(query)
+
+        # ---- Step 2: Location retrieval ----
+        loc_results = resolve_location_query(
+            query=query,
+            index=self.location_index,
+            meta=self.location_meta,
+            model=self.location_model
+        )
+        loc_decision = interpret_location_results(loc_results)
+
+        # ---- Step 3: Confidence gating ----
+        has_docs = bool(doc_chunks)
+        has_location = loc_decision["status"] == "MATCH"
+
+        if not has_docs and not has_location:
+            return {
+                "answer": (
+                    "I don't have enough information in my knowledge base "
+                    "to answer this question accurately."
+                ),
+                "sources": [],
+                "query": query
+            }
+
+        # ---- Step 4: Build hybrid context ----
+        context = self.build_augmented_context(
+            doc_chunks=doc_chunks,
+            location_decision=loc_decision
+        )
+
+        prompt = COT_PROMPT_TEMPLATE.format(
+            context=context,
+            question=query
+        )
+
+        # ---- Step 5: Generate response ----
         response = self.model.generate_content(prompt)
-        
-        # Step 4: Extract sources
-        sources = [
-            {"source": c.get("source", "Unknown"), "pages": c.get("page_range", "N/A")}
-            for c in chunks
-        ]
-        
+
+        # ---- Step 6: Build sources ----
+        sources = []
+
+        if has_docs:
+            sources.extend(
+                {"source": c.get("source", "Unknown"), "pages": c.get("page_range", "N/A")}
+                for c in doc_chunks
+            )
+
+        if has_location:
+            sources.append(
+                {"source": "Campus Location Database", "pages": "N/A"}
+            )
+
         result = {
             "answer": response.text,
             "sources": sources,
-            "query": query,
+            "query": query
         }
-        
+
         if show_reasoning:
-            result["context_used"] = len(chunks)
-        
+            result["context_used"] = {
+                "documents": len(doc_chunks),
+                "location_used": has_location
+            }
+
         return result
+
 
 
 # Interactive testing
@@ -183,7 +256,7 @@ if __name__ == "__main__":
         print("\n✓ RAG Chain initialized successfully!")
         
         # Test query
-        test_query = "How do I connect to EduRoam on Android?"
+        test_query = "I need to get to the undergraduate lab. How do I get there?"
         print(f"\n📝 Test Query: {test_query}")
         print("-" * 40)
         

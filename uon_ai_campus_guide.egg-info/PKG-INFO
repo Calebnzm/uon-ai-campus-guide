@@ -20,33 +20,74 @@ Requires-Dist: google-generativeai>=0.8.0
 
 # UoN AI Campus Guide
 
-A document processing pipeline for extracting, cleaning, and chunking University of Nairobi (UoN) documents for AI/ML applications.
+An AI-powered campus assistant for the University of Nairobi using RAG (Retrieval-Augmented Generation) with Chain-of-Thought reasoning.
 
 ## Quick Setup
 
-### 1. Install Dependencies
+### 1. Install System Dependencies
 
 **Linux (Ubuntu/Debian)**:
 ```bash
 sudo apt-get update
 sudo apt-get install -y tesseract-ocr tesseract-ocr-eng libpoppler-cpp-dev
-uv sync
 ```
 
 **macOS**:
 ```bash
 brew install tesseract poppler
-uv sync
 ```
 
-**Windows**: Download Tesseract from [UB-Mannheim/tesseract](https://github.com/UB-Mannheim/tesseract/wiki), then:
-```bash
-uv sync
-```
+**Windows**: Download Tesseract from [UB-Mannheim/tesseract](https://github.com/UB-Mannheim/tesseract/wiki)
 
-### 2. Activate Environment
+### 2. Create Virtual Environment & Install Packages
+
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
+pip install .
+```
+
+> **Note**: This will download ~3GB of dependencies (including PyTorch for embeddings).
+
+### 3. Set Up Gemini API Key
+
+Get your free API key from [Google AI Studio](https://aistudio.google.com/app/apikey), then:
+
+```bash
+export GEMINI_API_KEY='your-api-key'
+```
+
+### 4. Build the Vector Index
+
+```bash
+# Generate chunks from PDFs (if not already done)
+python extraction_and_chunking/clean_and_chunk.py
+
+# Build FAISS index
+python vectorstore/build_index.py
+```
+
+### 5. Run the AI Assistant
+
+```bash
+python main.py
+```
+
+You should see:
+```
+============================================================
+🎓 UoN AI Campus Guide
+   RAG + Chain-of-Thought Reasoning Demo
+============================================================
+
+✅ RAG Chain initialized successfully!
+
+📖 Ask any question about UoN policies, services, or campus life.
+   Type 'quit' or 'exit' to stop.
+
+------------------------------------------------------------
+
+🔹 Your Question: 
 ```
 
 ---
@@ -199,26 +240,6 @@ MODEL_NAME = "all-MiniLM-L6-v2"                   # Embedding model
 
 The project includes a RAG (Retrieval-Augmented Generation) system with Chain-of-Thought reasoning powered by Google Gemini.
 
-### Setup
-
-1. **Get a Gemini API Key** from [Google AI Studio](https://aistudio.google.com/app/apikey)
-
-2. **Set the environment variable**:
-```bash
-export GEMINI_API_KEY='your-api-key'
-```
-
-### Run the Interactive Demo
-
-```bash
-python main.py
-```
-
-Or using uv:
-```bash
-uv run main.py
-```
-
 ### Use in Code
 
 ```python
@@ -248,10 +269,10 @@ print(result["sources"])
 
 Edit settings in `rag/config.py`:
 ```python
-GEMINI_MODEL = "gemini-1.5-flash"     # LLM model
-RETRIEVAL_TOP_K = 5                   # Chunks to retrieve
+GEMINI_MODEL = "gemini-3-flash-preview"  # LLM model
+RETRIEVAL_TOP_K = 5                      # Chunks to retrieve
 GENERATION_CONFIG = {
-    "temperature": 0.3,               # Lower = more focused
+    "temperature": 0.3,                  # Lower = more focused
     "max_output_tokens": 2048,
 }
 ```
