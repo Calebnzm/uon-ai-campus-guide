@@ -1,4 +1,3 @@
-README.md
 pyproject.toml
 extraction_and_chunking/clean_and_chunk.py
 extraction_and_chunking/extract_text.py
