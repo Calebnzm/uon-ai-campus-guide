@@ -1,16 +1,19 @@
 import faiss
 import json
 import numpy as np
+from pathlib import Path
 from sentence_transformers import SentenceTransformer
 
-#configs
-INDEX_FILE = "vectorstore/uon_faiss.index"
-META_FILE = "vectorstore/uon_metadata.json"
+BASE_DIR = Path(__file__).resolve().parents[1]  # project root
+VECTORSTORE_DIR = BASE_DIR / "vectorstore"
+
+INDEX_FILE = VECTORSTORE_DIR / "uon_faiss.index"
+META_FILE = VECTORSTORE_DIR / "uon_metadata.json"
 MODEL_NAME = "all-MiniLM-L6-v2"
 
 
 model = SentenceTransformer(MODEL_NAME)
-index = faiss.read_index(INDEX_FILE)
+index = faiss.read_index(str(INDEX_FILE))
 
 with open(META_FILE, "r", encoding="utf-8") as f:
     metadata = json.load(f)

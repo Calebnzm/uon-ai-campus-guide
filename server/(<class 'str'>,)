@@ -1,0 +1,530 @@
+[
+  {
+    "location_id": "computer_science_and_physics_labs",
+    "name": "Computer Science and Physics Labs",
+    "type": "building",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2726929983685504,
+      "longitude": 36.80725998650035
+    },
+    "aliases": [
+      "computing building chiromo",
+      "science labs",
+      "sci chiromo",
+      "computer science block",
+      "computer labs"
+    ],
+    "description": "Main building hosting physics and computer labs at Chiromo Campus.",
+    "indoor_locations": [
+      {
+        "location_id": "ug_cs_lab",
+        "name": "Undergraduate Computer Science Lab",
+        "type": "lab",
+        "floor": "First Floor",
+        "aliases": [
+          "undergraduate cs lab",
+          "ug computer lab",
+          "undergraduate lab",
+          "cs undergraduate lab",
+          "cs lab",
+          "computer science lab"
+        ],
+        "description": "Undergraduate Computer Science Lab",
+        "directions": "Take the stairs to the first floor of the lab building. Walk straight into the main reception area of the floor. The lab is the  door on the right labeled 'Undergraduate Lab'."
+      },
+      {
+        "location_id": "masters_lab",
+        "name": "Computer Science Masters Lab",
+        "type": "lab",
+        "aliases": [
+          "masters cs lab",
+          "postgraduate computer lab",
+          "masters computer lab",
+          "masters lab"
+        ],
+        "floor": "Second Floor",
+        "description": "Computer Science Masters Lab",
+        "directions": "Take the stairs to the first floor of the lab buildings. Walk straight into the main reception area of the floor. Walk into the hallway immediately to the left of the reception office. The lab is the first door on the left side of the labelled 'Masters Lab'."
+      },
+      {
+        "location_id": "phd_lab",
+        "name": "Computer Science PhD Lab",
+        "type": "lab",
+        "aliases": [
+          "doctoral lab",
+          "phd computer lab",
+          "phd research lab",
+          "postgraduate lab"
+        ],
+        "floor": "Second Floor",
+        "description": "Computer Science PhD Lab",
+        "directions": "Take the stairs to the first floor of the lab buildings. Walk straight into the main reception area of the floor. Take a left turn and proceed to the first door on the right side labelled 'PhD Lab'."
+      },
+      {
+        "location_id": "lab_technician_office",
+        "name": "Lab Technician Office",
+        "type": "office",
+        "aliases": [
+          "lab technician room",
+          "lab tech office"
+        ],
+        "floor": "Second Floor",
+        "description": "Lab Technician Office",
+        "directions": "Take the stairs to the first floor of the lab buildings. Take a right before the main reception are just after the stairs. Walk to the end of the corridor and the office is the door on the left."
+      },
+      {
+        "location_id": "C4D_lab",
+        "name": "C4D Lab",
+        "type": "lab",
+        "aliases": [
+          "c4d lab",
+          "computing for development lab"
+        ],
+        "floor": "Second Floor",
+        "description": "C4D Lab",
+        "directions": "Take the stairs to the first floor of the lab buildings. Walk straight into the main reception area of the floor. Take a left turn and proceed to the second door on the right side labelled 'C4D Lab'."
+      }
+    ],
+    "embedding_text": "Computer Science and Physics Labs. Aliases: computing building chiromo, science labs, sci chiromo, computer science block, computer labs. Campus: Chiromo Campus. Description: Main building hosting physics and computer labs at Chiromo Campus.. Indoor locations: Undergraduate Computer Science Lab (lab): Undergraduate Computer Science Lab Computer Science Masters Lab (lab): Computer Science Masters Lab Computer Science PhD Lab (lab): Computer Science PhD Lab Lab Technician Office (office): Lab Technician Office C4D Lab (lab): C4D Lab"
+  },
+  {
+    "location_id": "department_of_computing_and_informatics",
+    "name": "Department of Computing and Informatics",
+    "type": "building",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2732573051608895,
+      "longitude": 36.80702398215325
+    },
+    "aliases": [
+      "computing department chiromo",
+      "informatics department",
+      "department of computing chiromo",
+      "dci chiromo",
+      "dci",
+      "department of computer science"
+    ],
+    "description": "Main administrative building for the Department of Computing and Informatics at Chiromo Campus.",
+    "indoor_locations": [
+      {
+        "location_id": "chairman_office",
+        "name": "Chairman's Office",
+        "type": "office",
+        "aliases": [
+          "department office",
+          "computing department office"
+        ],
+        "floor": "First Floor",
+        "description": "Chairman's Office",
+        "directions": "Walk into the building and take the stairs to the first floor. The chairman's office is the first door on the left side just after the stairs."
+      },
+      {
+        "location_id": "administrators_office",
+        "name": "Administrator's Office",
+        "type": "office",
+        "aliases": [
+          "admins office",
+          "department administrators office",
+          "admin"
+        ],
+        "floor": "First Floor",
+        "description": "Administrators Office",
+        "directions": "Walk into the building and take the stairs to the first floor. Turn right just after the stairs. The administrators office is the first door on the left labelled 'Administrators Office'."
+      },
+      {
+        "location_id": "boardroom",
+        "name": "Boardroom",
+        "type": "office",
+        "aliases": [
+          "board room",
+          "computing department meeting room"
+        ],
+        "floor": "First Floor",
+        "description": "Boardroom",
+        "directions": "Walk into the building and take the stairs to the first floor. Turn left twice just after the stairs. The boardroom is the second last office down the hallway labelled 'Boardroom'."
+      },
+      {
+        "location_id": "room_110",
+        "name": "Room 110",
+        "type": "lecture room",
+        "aliases": [
+          "room 110"
+        ],
+        "floor": "First Floor",
+        "description": "Lecture room for junior year students.",
+        "directions": "Walk into the building and take the stairs to the first floor. Turn right just after the stairs. Room 110 will be right infront of you at the begining of the hallway."
+      },
+      {
+        "location_id": "room_109",
+        "name": "Room 109",
+        "type": "lecture room",
+        "aliases": [
+          "room 109"
+        ],
+        "floor": "First Floor",
+        "description": "Lecture room for sophomore year students.",
+        "directions": "Walk into the building and take the stairs to the first floor. Turn right twice just after the stairs. Room 109 will is the last door on the left down the hallway."
+      },
+      {
+        "location_id": "room_108",
+        "name": "Room 108",
+        "type": "lecture room",
+        "aliases": [
+          "room 108"
+        ],
+        "floor": "First Floor",
+        "description": "Lecture room for freshman year students.",
+        "directions": "Walk into the building reception area. Room 108 will be the first door on the right close to the reception desk."
+      },
+      {
+        "location_id": "department_library ",
+        "name": "Department Library",
+        "type": "library",
+        "aliases": [
+          "department library",
+          "computing library",
+          "computer science library"
+        ],
+        "floor": "First Floor",
+        "description": "Department Library for Computing and Informatics students.",
+        "directions": "Walk into the building and take the stairs to the second floor."
+      }
+    ],
+    "embedding_text": "Department of Computing and Informatics. Aliases: computing department chiromo, informatics department, department of computing chiromo, dci chiromo, dci, department of computer science. Campus: Chiromo Campus. Description: Main administrative building for the Department of Computing and Informatics at Chiromo Campus.. Indoor locations: Chairman's Office (office): Chairman's Office Administrator's Office (office): Administrators Office Boardroom (office): Boardroom Room 110 (lecture room): Lecture room for junior year students. Room 109 (lecture room): Lecture room for sophomore year students. Room 108 (lecture room): Lecture room for freshman year students. Department Library (library): Department Library for Computing and Informatics students."
+  },
+  {
+    "location_id": "chiromo_library",
+    "name": "Chiromo Library",
+    "type": "building",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2735296673091574,
+      "longitude": 36.80397713750682
+    },
+    "aliases": [
+      "chiromo library",
+      "main library",
+      "uon chiromo library"
+    ],
+    "description": "The main library at Chiromo Campus offering a wide range of academic resources.",
+    "indoor_locations": [],
+    "embedding_text": "Chiromo Library. Aliases: chiromo library, main library, uon chiromo library. Campus: Chiromo Campus. Description: The main library at Chiromo Campus offering a wide range of academic resources."
+  },
+  {
+    "location_id": "millenium_hall_1",
+    "name": "Millenium Hall 1",
+    "type": "building",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2729970741018128,
+      "longitude": 36.80755469896003
+    },
+    "aliases": [
+      "millenium hall one",
+      "mh1 chiromo",
+      "mh1",
+      "uon millenium hall 1"
+    ],
+    "description": "A multipurpose hall at Chiromo Campus used for events, lectures, and gatherings.",
+    "indoor_locations": [],
+    "embedding_text": "Millenium Hall 1. Aliases: millenium hall one, mh1 chiromo, mh1, uon millenium hall 1. Campus: Chiromo Campus. Description: A multipurpose hall at Chiromo Campus used for events, lectures, and gatherings."
+  },
+  {
+    "location_id": "millenium_hall_2",
+    "name": "Millenium Hall 2",
+    "type": "building",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2726283792802495,
+      "longitude": 36.80758387124369
+    },
+    "aliases": [
+      "millenium hall two",
+      "mh2 chiromo",
+      "mh2",
+      "uon millenium hall 2"
+    ],
+    "description": "A multipurpose hall at Chiromo Campus used for events, lectures, and gatherings.",
+    "indoor_locations": [],
+    "embedding_text": "Millenium Hall 2. Aliases: millenium hall two, mh2 chiromo, mh2, uon millenium hall 2. Campus: Chiromo Campus. Description: A multipurpose hall at Chiromo Campus used for events, lectures, and gatherings."
+  },
+  {
+    "location_id": "central_examination_center",
+    "name": "Central Examination Center",
+    "type": "office",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2728565963786511,
+      "longitude": 36.80692882578647
+    },
+    "aliases": [
+      "examination center",
+      "exam center chiromo",
+      "central exam office"
+    ],
+    "description": "Office handling examinations and related activities at Chiromo Campus.",
+    "indoor_locations": [
+      {
+        "location_id": "bpo",
+        "name": "BPO",
+        "type": "lecture room",
+        "floor": "First Floor",
+        "description": "Lecture room for senior year students located on the first floor of the examination center.",
+        "directions": "Walk to the back of the examination center building. Enter the building and take the stairs to the first floor."
+      }
+    ],
+    "embedding_text": "Central Examination Center. Aliases: examination center, exam center chiromo, central exam office. Campus: Chiromo Campus. Description: Office handling examinations and related activities at Chiromo Campus.. Indoor locations: BPO (lecture room): Lecture room for senior year students located on the first floor of the examination center."
+  },
+  {
+    "location_id": "department_of_chemistry",
+    "name": "Department of Chemistry",
+    "type": "building",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2736774543141658,
+      "longitude": 36.806970013920434
+    },
+    "aliases": [
+      "chemistry department",
+      "dept of chemistry"
+    ],
+    "description": "The department of chemistry at Chiromo Campus.",
+    "indoor_locations": [],
+    "embedding_text": "Department of Chemistry. Aliases: chemistry department, dept of chemistry. Campus: Chiromo Campus. Description: The department of chemistry at Chiromo Campus."
+  },
+  {
+    "location_id": "department_of_physics",
+    "name": "Department of Physics",
+    "type": "building",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2739161081517323,
+      "longitude": 36.80778000530172
+    },
+    "aliases": [
+      "physics department",
+      "dept of physics"
+    ],
+    "description": "The department of physics at Chiromo Campus.",
+    "indoor_locations": [],
+    "embedding_text": "Department of Physics. Aliases: physics department, dept of physics. Campus: Chiromo Campus. Description: The department of physics at Chiromo Campus."
+  },
+  {
+    "location_id": "department_of_mathematics",
+    "name": "Department of Mathematics",
+    "type": "building",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2741262050978794,
+      "longitude": 36.80742091592385
+    },
+    "aliases": [
+      "mathematics department",
+      "dept of mathematics"
+    ],
+    "description": "The department of mathematics at Chiromo Campus.",
+    "indoor_locations": [],
+    "embedding_text": "Department of Mathematics. Aliases: mathematics department, dept of mathematics. Campus: Chiromo Campus. Description: The department of mathematics at Chiromo Campus."
+  },
+  {
+    "location_id": "department_of_earth_and_climate_sciences",
+    "name": "Department of Earth and Climate Sciences",
+    "type": "building",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2739540468405717,
+      "longitude": 36.80776681110369
+    },
+    "aliases": [
+      "earth sciences department",
+      "climate sciences department",
+      "dept of earth sciences",
+      "dept of climate sciences"
+    ],
+    "description": "The department of earth and climate sciences at Chiromo Campus.",
+    "indoor_locations": [],
+    "embedding_text": "Department of Earth and Climate Sciences. Aliases: earth sciences department, climate sciences department, dept of earth sciences, dept of climate sciences. Campus: Chiromo Campus. Description: The department of earth and climate sciences at Chiromo Campus."
+  },
+  {
+    "location_id": "sws_theater",
+    "name": "SWS Theater",
+    "type": "building",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2739336490781996,
+      "longitude": 36.80697926280904
+    },
+    "aliases": [
+      "sws theater",
+      "school of physical sciences theater",
+      "uon sws theater",
+      "sws"
+    ],
+    "description": "Lecture Theater for the School of Earth Sciences at Chiromo Campus.",
+    "indoor_locations": [],
+    "embedding_text": "SWS Theater. Aliases: sws theater, school of physical sciences theater, uon sws theater, sws. Campus: Chiromo Campus. Description: Lecture Theater for the School of Earth Sciences at Chiromo Campus."
+  },
+  {
+    "location_id": "llt_theater",
+    "name": "LLT Theater",
+    "type": "building",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2739336490781996,
+      "longitude": 36.80697926280904
+    },
+    "aliases": [
+      "llt theater",
+      "large lecture theater",
+      "uon llt theater",
+      "llt"
+    ],
+    "description": "Large Lecture Theater at Chiromo Campus used for major lectures and events.",
+    "indoor_locations": [],
+    "embedding_text": "LLT Theater. Aliases: llt theater, large lecture theater, uon llt theater, llt. Campus: Chiromo Campus. Description: Large Lecture Theater at Chiromo Campus used for major lectures and events."
+  },
+  {
+    "location_id": "chiromo_campus_jevanjee_gardens",
+    "name": "Chiromo Campus Jevanjee Gardens",
+    "type": "garden",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2736495169820379,
+      "longitude": 36.80512063915896
+    },
+    "aliases": [
+      "jevanjee gardens",
+      "chiromo gardens"
+    ],
+    "description": "Beautiful garden space located on Chiromo Campus.",
+    "indoor_locations": [],
+    "embedding_text": "Chiromo Campus Jevanjee Gardens. Aliases: jevanjee gardens, chiromo gardens. Campus: Chiromo Campus. Description: Beautiful garden space located on Chiromo Campus."
+  },
+  {
+    "location_id": "school_of_biological_sciences",
+    "name": "School of Biological Sciences",
+    "type": "building",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2744402135072481,
+      "longitude": 36.805069099107946
+    },
+    "aliases": [
+      "biological sciences building",
+      "school of biosciences",
+      "biosciences chiromo",
+      "department of biology"
+    ],
+    "description": "The School of Biological Sciences at Chiromo Campus.",
+    "indoor_locations": [],
+    "embedding_text": "School of Biological Sciences. Aliases: biological sciences building, school of biosciences, biosciences chiromo, department of biology. Campus: Chiromo Campus. Description: The School of Biological Sciences at Chiromo Campus."
+  },
+  {
+    "location_id": "arziki_restaurant",
+    "name": "Arziki Restaurant",
+    "type": "building",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2738657355407246,
+      "longitude": 36.80467043379884
+    },
+    "aliases": [
+      "arziki",
+      "uon restaurant",
+      "r ziki"
+    ],
+    "description": "The main restaurant on Chiromo Campus.",
+    "indoor_locations": [],
+    "embedding_text": "Arziki Restaurant. Aliases: arziki, uon restaurant, r ziki. Campus: Chiromo Campus. Description: The main restaurant on Chiromo Campus."
+  },
+  {
+    "location_id": "nairobi_surgical_skills_center",
+    "name": "Nairobi Surgical Skills Center",
+    "type": "building",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2734414620317518,
+      "longitude": 36.80443784181192
+    },
+    "aliases": [
+      "surgical skills center",
+      "nairobi surgical center",
+      "surgical training center",
+      "nssc"
+    ],
+    "description": "Center for surgical skills training at Chiromo Campus.",
+    "indoor_locations": [],
+    "embedding_text": "Nairobi Surgical Skills Center. Aliases: surgical skills center, nairobi surgical center, surgical training center, nssc. Campus: Chiromo Campus. Description: Center for surgical skills training at Chiromo Campus."
+  },
+  {
+    "location_id": "department_of_veterinary_medicine",
+    "name": "Department of Veterinary Medicine",
+    "type": "building",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2734577802447844,
+      "longitude": 36.80489486465648
+    },
+    "aliases": [
+      "veterinary medicine building",
+      "school of veterinary sciences",
+      "veterinary sciences chiromo"
+    ],
+    "description": "The Department of Veterinary Medicine at Chiromo Campus.",
+    "indoor_locations": [],
+    "embedding_text": "Department of Veterinary Medicine. Aliases: veterinary medicine building, school of veterinary sciences, veterinary sciences chiromo. Campus: Chiromo Campus. Description: The Department of Veterinary Medicine at Chiromo Campus."
+  },
+  {
+    "location_id": "college_of_health_sciences_building",
+    "name": "College of Health Sciences Building",
+    "type": "building",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2733761891786042,
+      "longitude": 36.80529271936492
+    },
+    "aliases": [
+      "health sciences building",
+      "college of health sciences",
+      "medicine building chiromo"
+    ],
+    "description": "The main building for the College of Health Sciences at Chiromo Campus.",
+    "indoor_locations": [],
+    "embedding_text": "College of Health Sciences Building. Aliases: health sciences building, college of health sciences, medicine building chiromo. Campus: Chiromo Campus. Description: The main building for the College of Health Sciences at Chiromo Campus."
+  },
+  {
+    "location_id": "department_of_biochemistry",
+    "name": "Department of Biochemistry",
+    "type": "building",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2732660412351644,
+      "longitude": 36.8057538227706
+    },
+    "aliases": [
+      "biochemistry building",
+      "department of biochemistry chiromo"
+    ],
+    "description": "The Department of Biochemistry at Chiromo Campus.",
+    "indoor_locations": [],
+    "embedding_text": "Department of Biochemistry. Aliases: biochemistry building, department of biochemistry chiromo. Campus: Chiromo Campus. Description: The Department of Biochemistry at Chiromo Campus."
+  },
+  {
+    "location_id": "office_of_the_dean_of_science_and_technology",
+    "name": "Office of the Dean of Science and Technology",
+    "type": "building",
+    "campus": "Chiromo Campus",
+    "coordinates": {
+      "latitude": -1.2737045932039301,
+      "longitude": 36.80572321856766
+    },
+    "aliases": [
+      "dean of science and technology office",
+      "science and technology dean's office"
+    ],
+    "description": "The office of the Dean of Science and Technology at Chiromo Campus.",
+    "indoor_locations": [],
+    "embedding_text": "Office of the Dean of Science and Technology. Aliases: dean of science and technology office, science and technology dean's office. Campus: Chiromo Campus. Description: The office of the Dean of Science and Technology at Chiromo Campus."
+  }
+]
