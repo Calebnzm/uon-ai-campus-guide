@@ -7,7 +7,7 @@ from sentence_transformers import SentenceTransformer
 BASE_DIR = Path(__file__).resolve().parents[1]  # project root
 VECTORSTORE_DIR = BASE_DIR / "vectorstore"
 
-INDEX_FILE = VECTORSTORE_DIR / "uon_faiss.index"
+INDEX_FILE = VECTORSTORE_DIR / "uon_faiss.faiss"
 META_FILE = VECTORSTORE_DIR / "uon_metadata.json"
 MODEL_NAME = "all-MiniLM-L6-v2"
 

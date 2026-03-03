@@ -8,8 +8,8 @@ BASE_DIR = Path(__file__).resolve().parents[1]
 LOCATIONS_DIR = BASE_DIR / "maps"
 LOCATIONS_FILE = LOCATIONS_DIR / "locations.json"
 MODEL_NAME = "all-MiniLM-L6-v2"
-INDEX_PATH = str,
-META_PATH = str,
+INDEX_PATH = LOCATIONS_DIR / "location_index.faiss"
+META_PATH = LOCATIONS_DIR / "location_meta.json"
 
 
 def build_embedding_text(loc):

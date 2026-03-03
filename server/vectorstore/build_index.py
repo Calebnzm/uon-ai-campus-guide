@@ -7,7 +7,7 @@ import os
 
 
 CHUNKS_FILE = "processed/jsonl/uon_chunks.jsonl"
-INDEX_FILE = "vectorstore/uon_faiss.index"
+INDEX_FILE = "vectorstore/uon_faiss.faiss"
 META_FILE = "vectorstore/uon_metadata.json"
 MODEL_NAME = "all-MiniLM-L6-v2"
 
