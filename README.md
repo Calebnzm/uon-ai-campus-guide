@@ -298,4 +298,4 @@ The frontend will be available at `http://localhost:5173` and the API at `http:/
 ## License
 
 University of Nairobi — Department of Computing and Informatics.  
-Developed as a third-year project for the Bachelor of Science in Computer Science program.
+Developed as a final-year project for the Bachelor of Science in Computer Science program.
